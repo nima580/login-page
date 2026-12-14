@@ -1,79 +1,41 @@
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>صفحه ورود</title>
-<style>
-body {
-    font-family: Tahoma;
-    background: #e9eef5;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
-    margin: 0;
-}
-.login {
-    background: white;
-    padding: 35px;
-    border-radius: 15px;
-    width: 280px;
-    text-align: center;
-    box-shadow: 0 4px 20px #0002;
-}
-input {
-    width: 90%;
-    padding: 12px;
-    margin: 10px 0;
-    border: 1px solid #ccc;
-    border-radius: 7px;
-}
-button {
-    width: 100%;
-    padding: 12px;
-    background: #2563eb;
-    color: white;
-    border: none;
-    border-radius: 7px;
-    cursor: pointer;
-}
-#message {
-    margin-top: 15px;
-}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سیستم خودپرداز ATM</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<div class="login">
-    <h2>ورود به حساب</h2>
+    <div class="atm-container">
+        <h1>ATM</h1>
+        <h2>سیستم خودپرداز بانک</h2>
 
-    <input id="username" type="text"
-    placeholder="نام کاربری">
+        <div id="login-section">
+            <p>لطفاً اطلاعات کارت خود را وارد کنید</p>
 
-    <input id="password" type="password"
-    placeholder="رمز عبور">
+            <input type="text" id="card" maxlength="16"
+                   placeholder="شماره کارت ۱۶ رقمی">
 
-    <button onclick="login()">ورود</button>
+            <input type="password" id="pin" maxlength="4"
+                   placeholder="رمز چهار رقمی">
 
-    <p id="message"></p>
-</div>
+            <button onclick="login()">ورود به سیستم</button>
 
-<script>
-function login() {
-    let user = document.getElementById("username").value;
-    let pass = document.getElementById("password").value;
-    let msg = document.getElementById("message");
+            <p id="message"></p>
+        </div>
 
-    if (user === "admin" && pass === "1234") {
-        msg.style.color = "green";
-        msg.innerText = "ورود موفقیت آمیز بود!";
-    } else {
-        msg.style.color = "red";
-        msg.innerText = "نام کاربری یا رمز اشتباه است!";
-    }
-}
-</script>
+        <div id="welcome-section" class="hidden">
+            <h2>ورود موفقیت‌آمیز بود!</h2>
+            <p>به دستگاه خودپرداز خوش آمدید.</p>
+            <button onclick="logout()">خروج</button>
+        </div>
 
+        <p class="version">ATM - Version 1.0</p>
+    </div>
+
+    <script src="script.js"></script>
 </body>
 </html>
